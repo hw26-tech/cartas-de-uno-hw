@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Cartas de UNO (Solo Números)</title>
+    <style>
+        :root {
+            --color-rojo: #ff5555;
+            --color-azul: #5555ff;
+            --color-verde: #55aa55;
+            --color-amarillo: #ffaa00;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Estilo de la carta de UNO */
+        .carta {
+            width: 180px;
+            height: 280px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+            animation: aparecer 0.4s ease-out;
+            user-select: none;
+        }
+
+        .carta:hover {
+            transform: scale(1.05);
+        }
+
+        /* Fondo interno blanco ovalado característico de UNO */
+        .carta-interior {
+            width: 130px;
+            height: 230px;
+            background-color: #ffffff;
+            border-radius: 50% / 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-25deg);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Número central grande */
+        .numero-central {
+            font-size: 5rem;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            font-style: italic;
+        }
+
+        /* Números pequeños en las esquinas */
+        .esquina {
+            position: absolute;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .esquina-superior {
+            top: 12px;
+            left: 15px;
+        }
+
+        .esquina-inferior {
+            bottom: 12px;
+            right: 15px;
+            transform: rotate(180deg);
+        }
+
+        /* Clases de colores */
+        .rojo { background-color: var(--color-rojo); color: var(--color-rojo); }
+        .azul { background-color: var(--color-azul); color: var(--color-azul); }
+        .verde { background-color: var(--color-verde); color: var(--color-verde); }
+        .amarillo { background-color: var(--color-amarillo); color: var(--color-amarillo); }
+
+        /* Botón de acción */
+        button {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #e0e0e0;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Carta de UNO Aleatoria</h1>
+        
+        <!-- Contenedor de la Carta -->
+        <div id="carta-container" class="carta rojo">
+            <span class="esquina esquina-superior">5</span>
+            <div class="carta-interior">
+                <span class="numero-central">5</span>
+            </div>
+            <span class="esquina esquina-inferior">5</span>
+        </div>
+
+        <!-- Botón para generar nueva carta -->
+        <button onclick="generarCartaAleatoria()">Sacar Otra Carta</button>
+    </div>
+
+    <script>
+        const colores = ['rojo', 'azul', 'verde', 'amarillo'];
+
+        function generarCartaAleatoria() {
+            // Seleccionar color aleatorio
+            const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+            
+            // Seleccionar número aleatorio del 0 al 9
+            const numeroAleatorio = Math.floor(Math.random() * 10);
+
+            const contenedorCarta = document.getElementById('carta-container');
+            
+            // Reiniciar clases y aplicar el nuevo color
+            contenedorCarta.className = `carta ${colorAleatorio}`;
+
+            // Forzar el reinicio de la animación eliminando y volviendo a agregar el elemento
+            contenedorCarta.style.animation = 'none';
+            contenedorCarta.offsetHeight; // Trigger reflow
+            contenedorCarta.style.animation = 'aparecer 0.4s ease-out';
+
+            // Actualizar los textos de las esquinas y el centro
+            const esquinas = contenedorCarta.querySelectorAll('.esquina');
+            esquinas.forEach(esquina => esquina.textContent = numeroAleatorio);
+
+            const centro = contenedorCarta.querySelector('.numero-central');
+            centro.textContent = numeroAleatorio;
+        }
+
+        // Generar una carta al cargar la página por primera vez
+        window.onload = generarCartaAleatoria;
+    </script>
+
+</body>
+</html>
